@@ -1,6 +1,4 @@
-# Step by Step Submission Workflow (non Bulk Data)
-
-## Systems: 
+# Systems: 
 
 * **Client:** Gathers data of interest, then assembles and executes submit-data request
 * **EHR:** Data source for Client, implements FHIR API that supports query parameters needed to gather data of interest
@@ -8,7 +6,7 @@
 * **Auth Server:** OAuth2 implementation to provide access control for Receiving Server
 * **Program Server:** Provides functionality related to a specific quality program
 
-## Client Workflow
+# Client Workflow
 
 1) **Client** queries `$data-requirements` endpoint for `Measure`
 * **Receiving Server** returns `Library` with populated `dataRequirement`
@@ -19,7 +17,7 @@
 5) **Client** authenticates with **Auth Server**, and receives an `authorization token`
 6) **Client** executes `$submit-data` on **Receiving System** with `Parameters` resource, `X-Provenance` header, and `authorization token`
 
-## Server Workflow
+# Server Workflow
 
 7) **Receiving Server** receives `Parameters`, `X-Provenance` and `authorization token` from **Client**
 8) **Receiving Server** verifies user authorization with **Auth server** using `authorization token`
