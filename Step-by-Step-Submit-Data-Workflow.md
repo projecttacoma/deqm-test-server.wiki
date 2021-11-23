@@ -29,5 +29,5 @@
 * Creates `AuditEvent` with record of success/failure of program authorization 
 10) On Success, **Receiving Server** extracts data from `Parameters.parameter` `resource` and persists into database for the `Organization` that was authorized in Step #9
 * Creates`Provenance` resource, linked to all resources that were persisted
-* Creates `AuditEvent` resource, linked to all resources that were persisted (?)
+* Creates `AuditEvent` resource, linked to all resources that were persisted
 11) **Receiving Server** returns `200 Success` to the **Client**, along with `X-Provenance` header in response using `Provenance` resource created in Step #10
