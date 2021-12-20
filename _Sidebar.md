@@ -2,3 +2,4 @@
 - [[Getting Started]]
   - [[Basic Setup and Running]]
 - [[Measure Bundle Upload]]
+- [[Performing FHIR Clinical Quality Operations]]
