@@ -1,5 +1,4 @@
 - [[Home]]
 - [[Getting Started]]
-  - [[Introduction]]
   - [[Basic Setup and Running]]
 - [[Measure Bundle Upload]]
