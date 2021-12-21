@@ -264,8 +264,17 @@ Required parameters include:
 Currently, `topic`, `practitioner`, `organization`, and `program` are not supported by the test server.
 
 ## Sending a GET request to $care-gaps
+Continuing with our example, let's look at the gaps in care for a patient in the EXM130 bundle. This time, we will examine the patient with id `denom-EXM130`. To do so, send the following request to the server:
 
-To use, first POST a measure bundle into your database, then send a GET request to `http://localhost:3000/4_0_1/Measure/$care-gaps` with the required parameters.
+```
+GET http://localhost:3000/4_0_0/Measure/$care-gaps?measureId=measure-EXM130-7.3.000&subject=denom-EXM130&periodStart=2019-01-01&periodEnd=2019-12-31
+```
+
+The response from this request is as follows:
+```
+
+```
+
 
 Check out the [$care-gaps operation spec](https://build.fhir.org/ig/HL7/davinci-deqm/OperationDefinition-care-gaps.html) for more infomration.
 
@@ -280,6 +289,16 @@ Required parameters include:
 
 ## Sending a GET request to $data-requirements
 
-To use, first POST a measure bundle into your database, then send a GET request to `http://localhost:3000/4_0_1/Measure/<your-measure-id>/$data-requirements`.
+We will now retrieve the data requirements for the EXM130 measure. We will send the following request:
 
-Check out the [$data-requirements operation spec](https://www.hl7.org/fhir/measure-operation-data-requirements.html) for more infomration.
+```
+GET http://localhost:3000/4_0_1/Measure/measure-EXM130-7.3.000/$data-requirements
+```
+
+The response is:
+
+```
+
+````
+
+Check out the [$data-requirements operation spec](https://www.hl7.org/fhir/measure-operation-data-requirements.html) for more information.
