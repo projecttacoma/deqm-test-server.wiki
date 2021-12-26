@@ -1,4 +1,4 @@
-# Systems: 
+# Systems in End to End Submission Flow
 
 * **Client:** Gathers data of interest, then assembles and executes `submit-data` request
 * **EHR:** Data source for Client, implements FHIR API that supports query parameters needed to gather data of interest
