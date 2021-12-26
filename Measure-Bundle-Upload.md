@@ -242,3 +242,5 @@ After the request is sent, you should receive a `200 Created` response code. If 
 	]
 }
 ```
+
+Check out the [Connectathon GitHub repository](https://github.com/DBCG/connectathon/tree/28d976d5e2ecf8ffa9badb82964395877323b63f/fhir401/bundles/measure) for more published measure bundles that can be uploaded to the test server.
