@@ -21,7 +21,7 @@ The response should return a FHIR MeasureReport with measure score 1 since patie
 
 The response for this operation is as follows:
 
-```
+```json
 {
 	"id": "316b86e4-c640-4d98-93a4-f19424c84554",
 	"resourceType": "MeasureReport",
@@ -271,7 +271,7 @@ GET http://localhost:3000/4_0_1/Measure/$care-gaps?measureId=measure-EXM130-7.3.
 ```
 
 The response from this request is as follows:
-```
+```json
 {
 	"resourceType": "Bundle",
 	"type": "document",
@@ -987,7 +987,7 @@ GET http://localhost:3000/4_0_1/Measure/measure-EXM130-7.3.000/$data-requirement
 
 The response is:
 
-```
+```json
 {
 	"resourceType": "Library",
 	"type": {
