@@ -1,1 +1,2 @@
-Welcome to the deqm-test-server wiki!
+# Welcome to the DEQM Test Server Wiki!
+For a quick start, see the [DEQM Test Server README](https://github.com/projecttacoma/deqm-test-server/blob/main/README.md) and [Getting Started](https://github.com/projecttacoma/deqm-test-server/wiki/Getting-Started). 
