@@ -11,7 +11,7 @@ For ease of testing, it is recommended to download [Insomnia API Client and Desi
 
 After the request is sent, you should receive a `200 Created` response code. If successful, the response body should be:
 
-```
+```json
 {
 	"resourceType": "Bundle",
 	"id": "49186001-7bf5-4800-8dc0-b67c2103693c",
