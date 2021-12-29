@@ -4,4 +4,5 @@
 - [[Measure Bundle Upload]]
 - [[Performing FHIR Clinical Quality Operations]]
 - [[End-to-End Submission Flow]]
+  - [[Authentication/Authorization (WIP)]]
   
