@@ -12,9 +12,11 @@ The server exposes a `/$import` endpoint that follows the standard [Bulk Import 
 
 **Request**
 
-```
-POST http://localhost:3000/4_0_1/$import
+`POST http://localhost:3000/4_0_1/$import`
 
+Headers:
+
+```
 Content-Type: application/json+fhir
 Prefer: respond-async
 ```
@@ -112,9 +114,11 @@ eCQM-specific bulk import is similar to the standard "Ping and Pull" approach de
 
 **Request**
 
-```
-POST http://localhost:3000/4_0_1/Measure/<measure-id>/$submit-data
+`POST http://localhost:3000/4_0_1/Measure/<measure-id>/$submit-data`
 
+Headers:
+
+```
 Content-Type: application/json+fhir
 Prefer: respond-async
 ```
