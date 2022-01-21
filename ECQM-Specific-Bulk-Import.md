@@ -5,7 +5,7 @@
 ---
 
 ## Summary
-eCQM-specific bulk import is a method of conducting a bulk import operation based on the data requirements of a FHIR Measure. With a standard bulk import request, data is filtered before import using the FHIR Parameters object passed in by the user. If the intention of importing data is to run a specific measure, creating a Parameters object that import only the resources of interest for that measure can be cumbersome. By providing a `data-collection` FHIR MeasureReport resource which references a measure by canonical URL, eCQM-specific bulk import will calculate the data requirements for that measure and kicks off a modified bulk import request that imports only the data that fulfills these data requirements
+eCQM-specific bulk import is a method of conducting a bulk import operation based on the data requirements of a FHIR Measure. With a standard bulk import request, data is filtered before import using the FHIR Parameters object passed in by the user. If the intention of importing data is to run a specific measure, creating a Parameters object that import only the resources of interest for that measure can be cumbersome. By providing a `data-collection` FHIR MeasureReport resource which references a measure by canonical URL, eCQM-specific bulk import will calculate the data requirements for that measure and kick off a modified bulk import request that imports only the data that fulfills these data requirements
 
 ## Kickoff
 eCQM-specific bulk import requests can be kicked off using the `$submit-data` endpoint, however an eCQM-specific bulk import request differs from a standard `$submit-data` request in a few key places.
@@ -40,7 +40,7 @@ eCQM-specific bulk import requests should:
 ```
 
 ### Body
-As with standard `$submit-data` requests, the body of eCQM-specific bulk import requests must be a FHIR parameters resource which contains **exactly** one MeasureReport resource. Whereas a standard `$submit-data` must contain all resources slated for submission within the request body, an eCQM-specific bulk import request body must contain only a MeasureReport which references the desired measure by canonical URL. The Measure referenced by this MeasureReport must be stored on the server prior to running an eCQM-specific bulk import. All other resources included in the Parameters resource passed in as the request body will be ignored. Additionally, the body of an eCQM-specific bulk import request must contain **exactly** one parameter within the body of the following form:
+As with standard `$submit-data` requests, the body of eCQM-specific bulk import requests must be a FHIR parameters resource which contains **exactly** one MeasureReport resource. Whereas a standard `$submit-data` must contain all resources slated for submission within the request body, an eCQM-specific bulk import request body must contain only a MeasureReport which references the desired measure by canonical URL. The Measure referenced by this MeasureReport must be stored on the server prior to running an eCQM-specific bulk import. Additionally, the body of an eCQM-specific bulk import request must contain **exactly** one parameter within the body of the following form:
 
 ```JSON
 {
@@ -49,7 +49,7 @@ As with standard `$submit-data` requests, the body of eCQM-specific bulk import 
 }
 ```
 
-where the valueUrl field corresponds to the absolute URL of the bulk export endpoint of the desired bulk export server.
+where the valueUrl field corresponds to the absolute URL of the bulk export endpoint of the desired bulk export server. Do not include any additional resources in the Parameters object in the request body. Doing so will cause the server to throw an error.
 
 - Example eCQM-specific bulk import request body
 
