@@ -4,6 +4,7 @@
 - [[Measure Bundle Upload]]
 - [[Performing FHIR Clinical Quality Operations]]
 - [[Bulk Data Import]]
+- [[eCQM-Specific Bulk Import]]
 - [[End-to-End Submission Flow]]
   - [[Authentication/Authorization (WIP)]]
   
