@@ -26,8 +26,8 @@ eCQM-specific bulk import requests should:
 
 ```JSON
 {
-    "Content-Type": "application/json+fhir",
-    "prefer": "respond-async"
+  "Content-Type": "application/json+fhir",
+  "prefer": "respond-async"
 }
 ```
 
@@ -35,7 +35,7 @@ eCQM-specific bulk import requests should:
 
 ```JSON
 {
-    "Content-Type": "application/json+fhir"
+  "Content-Type": "application/json+fhir"
 }
 ```
 
@@ -44,8 +44,8 @@ As with standard `$submit-data` requests, the body of eCQM-specific bulk import 
 
 ```JSON
 {
-    "name": "exportUrl",
-    "valueUrl": "http://example.com/$export"
+  "name": "exportUrl",
+  "valueUrl": "http://example.com/$export"
 }
 ```
 
@@ -57,21 +57,21 @@ This request will import all the resources that fit the data requirements of the
 
 ```JSON
 {
-    "resourceType": "Parameters",
-    "parameter": [
-        {
-            "name": "exportUrl",
-            "valueUrl": "http://example.com/$export" //Absolute URL of bulk export endpoint of desired bulk export server
-        },
-        {
-            "name": "measureReport",
-            "resource": {
-                "resourceType": "MeasureReport",
-                "id": "measurereport-testMeasure",
-                "measure": "Measure/testMeasure" //Reference to a measure already stored on the server
-                }
-        }
-    ]
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "exportUrl",
+      "valueUrl": "http://example.com/$export" //Absolute URL of bulk export endpoint of desired bulk export server
+    },
+    {
+      "name": "measureReport",
+      "resource": {
+        "resourceType": "MeasureReport",
+        "id": "measurereport-testMeasure",
+        "measure": "Measure/testMeasure" //Reference to a measure already stored on the server
+      }
+    }
+  ]
 }
 ```
 
@@ -79,24 +79,24 @@ This request will import all the resources that fit the data requirements of the
 
 ```JSON
 {
-    "resourceType": "Parameters",
-    "parameter": [
-        {
-            "name": "measureReport",
-            "resource": {
-                "resourceType": "MeasureReport",
-                "id": "measurereport-testMeasure",
-                "measure": "Measure/testMeasure"
-            }
-        },
-	{
-	    "name": "patient",
-	    "resource": {
-		"resourceType": "Patient",
-		"id": "Patient1"
-	    }
-        }
-    ]
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "measureReport",
+      "resource": {
+        "resourceType": "MeasureReport",
+        "id": "measurereport-testMeasure",
+        "measure": "Measure/testMeasure"
+      }
+    },
+    {
+      "name": "patient",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "Patient1"
+      }
+    } 
+  ]
 }
 ```
 
