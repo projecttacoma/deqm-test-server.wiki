@@ -26,14 +26,14 @@ eCQM-specific bulk import requests SHALL:
 ### Example eCQM-specific bulk import request header:
 
 ```
-  "Content-Type": "application/fhir+json",
-  "prefer": "respond-async"
+"Content-Type": "application/fhir+json",
+"prefer": "respond-async"
 ```
 
 ### Example standard `$submit-data` request headers
 
 ```
-  "Content-Type": "application/fhir+json"
+"Content-Type": "application/fhir+json"
 ```
 
 ### Body
