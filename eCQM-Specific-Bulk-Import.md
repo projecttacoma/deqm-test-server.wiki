@@ -12,8 +12,11 @@ eCQM-specific bulk import requests can be kicked off using the `$submit-data` en
 
 ### Request
 
-Example eCQM-specific bulk import request: `POST http://localhost:3000/4_0_1/Measure/<measure-id>/$submit-data`
-Example standard `$submit-data` request: `POST http://localhost:3000/4_0_1/Measure/$submit-data`
+### Example eCQM-specific bulk import request 
+`POST http://localhost:3000/4_0_1/Measure/<measure-id>/$submit-data`
+### 
+Example standard `$submit-data` request 
+`POST http://localhost:3000/4_0_1/Measure/$submit-data`
 
 eCQM-specific bulk import requests SHALL:
 - Be of type `POST`
