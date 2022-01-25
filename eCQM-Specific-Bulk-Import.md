@@ -21,7 +21,7 @@ eCQM-specific bulk import requests SHALL:
 - Specify a MeasureId in the URL which matches the id of the measure referenced by canonical url in the request body
 
 ### Request Headers
-`$submit-data` requests use an optional `prefer` header which determines whether the operation will be synchronous or asynchronous. For eCQM-specific bulk import requests, the `prefer` header must be set to `respond-async`.
+`$submit-data` requests use an optional `prefer` header which determines whether the operation will be synchronous or asynchronous. For eCQM-specific bulk import requests, the `prefer` header SHALL be set to `respond-async`.
 
 ### Example eCQM-specific bulk import request header:
 
@@ -37,7 +37,7 @@ eCQM-specific bulk import requests SHALL:
 ```
 
 ### Body
-As with standard `$submit-data` requests, the body of eCQM-specific bulk import requests must be a FHIR parameters resource that contains **exactly** one MeasureReport resource and **exactly** one exportUrl parameter. Whereas a standard `$submit-data` must contain all resources slated for submission within the request body, an eCQM-specific bulk import request body must contain only a MeasureReport which references the desired measure by canonical URL. The Measure referenced by this MeasureReport must be stored on the server prior to running an eCQM-specific bulk import. Additionally, the body of an eCQM-specific bulk import request must contain **exactly** one parameter within the body of the following form:
+As with standard `$submit-data` requests, the body of eCQM-specific bulk import requests SHALL be a FHIR parameters resource that contains **exactly** one MeasureReport resource and **exactly** one exportUrl parameter. Whereas a standard `$submit-data` must contain all resources slated for submission within the request body, an eCQM-specific bulk import request body SHALL contain a MeasureReport which references the desired measure by canonical URL. The Measure referenced by this MeasureReport SHALL be stored on the server prior to running an eCQM-specific bulk import. Additionally, the body of an eCQM-specific bulk import request SHALL contain **exactly** one parameter within the body of the following form:
 
 ```JSON
 {
