@@ -29,7 +29,7 @@ Body:
   "parameter": [
     {
       "name": "exportUrl",
-      "valueString": "http://example.com/$export"
+      "valueUrl": "http://example.com/$export"
     },
     {
       "name": "_type",
@@ -138,7 +138,7 @@ Body:
     },
     {
       "name": "exportUrl",
-      "valueString": "http://example.com/$export"
+      "valueUrl": "http://example.com/$export"
     }
   ]
 }
