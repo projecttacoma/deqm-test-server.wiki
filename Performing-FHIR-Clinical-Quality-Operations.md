@@ -107,7 +107,7 @@ The `topic`, `practitioner`, `organization`, and `program` parameters are not ye
 Continuing with our example, let's look at the gaps in care for a patient in the EXM130 bundle. This time, we will examine the patient with id `denom-EXM130`. To do so, send the following request to the server:
 
 ```
-GET http://localhost:3000/4_0_1/Measure/$care-gaps?measureId=measure-EXM130-7.3.000&subject=denom-EXM130&periodStart=2019-01-01&periodEnd=2019-12-31&status=open
+GET http://localhost:3000/4_0_1/Measure/$care-gaps?measureId=measure-EXM130-7.3.000&subject=denom-EXM130&periodStart=2019-01-01&periodEnd=2019-12-31&status=open-gap
 ```
 
 The following is an example of the response bundle, with two of the five Guidance Responses:
