@@ -4,7 +4,7 @@ This tutorial will give an in-depth guide for calculating the "gaps in care" for
 
 ## Contents
 
-- [Prerequisites](#prerequisites)∂
+- [Prerequisites](#prerequisites)
 - [Overview](#overview)
 - [Request Format](#request-format)
 - [Interpreting the Response](#interpreting-the-response)
