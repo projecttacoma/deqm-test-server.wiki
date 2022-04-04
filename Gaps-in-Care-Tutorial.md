@@ -186,7 +186,7 @@ A gaps in care GuidanceResponse contains two important sections of information
 ##### Data Requirements
 
 The key pieces of information that may be present in `dataRequirement` are `type`, `codeFilter`, `dateFilter`, and a custom [value filter extension](http://build.fhir.org/ig/HL7/cqf-measures/StructureDefinition-cqfm-valueFilter.html).
-The following is an example `dataRequirement` that could be present on one of theses GuidanceResponse resources:
+The following is an example `dataRequirement` that could be present on one of these GuidanceResponse resources:
 
 ```JSON
 {
