@@ -2,6 +2,24 @@
 
 This tutorial will give an in-depth guide for calculating the "gaps in care" for a specific FHIR-based eCQM using the [$care-gaps operation](https://build.fhir.org/ig/HL7/davinci-deqm/OperationDefinition-care-gaps.html).
 
+## Contents
+
+- [Prerequisites](#prerequisites)
+- [Overview](#overview)
+- [Request Format](#request-format)
+- [Interpreting the Response](#interpreting-the-response)
+  - [No Gaps](#no-gaps)
+  - [Gaps Found](#gaps-found)
+    - [Navigating to DetectedIssue/GuidanceResponse](#navigating-to-detectedissueguidanceresponse)
+    - [Interpreting the GuidanceResponse](#interpreting-the-guidanceresponse)
+      - [Data Requirements](#data-requirements)
+      - [Reason Codes](#reason-codes)
+        - [Basic Reason Codes](#basic-reason-codes)
+        - [Reason Detail](#reason-detail)
+- [Full Example](#full-example)
+  - [Request](#request)
+  - [Response](#response)
+
 ## Prerequisites
 
 - Basic understanding of eCQM populations ("Numerator", "Denominator", etc.) and CQL
@@ -274,12 +292,12 @@ when there is no existing data on the patient record to interpret, or the gaps i
 A `reasonCode` can have a `ReasonDetail` extension on it when the gaps in care engine is able to process additional information about why a specific data element contributed to a gap.
 The `ReasonDetail` extension provides information on:
 
-* What specific resource on the patient record contributed to the gap for this GuidanceResponse
-* What property on that resource is related to the `reasonCode` that we're seeing
+- What specific resource on the patient record contributed to the gap for this GuidanceResponse
+- What property on that resource is related to the `reasonCode` that we're seeing
 
 An example of this concept is if a data element was out of the desired date range for the measure logic:
 
-``` JSON
+```JSON
 {
   "coding": [
     {
@@ -314,7 +332,7 @@ This `reasonCode` is indicating that a gap was caused by the `effective.end` pro
 
 In practice, a lot of measures have population criteria that can be satisfied in multiple different ways. For a good example of this, we can again return to the Colorectal Cancer Screening eCQM:
 
-``` cql
+```cql
 define "Numerator":
   exists "Colonoscopy Performed"
     or exists "Fecal Occult Blood Test Performed"
@@ -328,20 +346,20 @@ To represent this, we use multiple GuidanceResponse resources contained within t
 
 In short, resolving any of the GuidanceResponses within one DetectedIssue resource will resolve the gap indicated by that DetectedIssue resource.
 
-#### Full Example
+## Full Example
 
 The following is a full example of the `$care-gaps` return result for a patient with a gap for the Colorectal Cancer Screening eCQM.
 In this example, the patient did have a colonoscopy, but it was performed outside of the 10 year range defined by the measurement period.
 
-##### GET request
+### Request
 
 ```
-http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-01-01&periodEnd=2019-12-31&measureId=measure-EXM130-7.3.000&subject=Patient/denom-EXM130
+GET http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-01-01&periodEnd=2019-12-31&measureId=measure-EXM130-7.3.000&subject=Patient/denom-EXM130
 ```
 
-##### Response
+### Response
 
-``` JSON
+```JSON
 {
   "resourceType": "Parameters",
   "parameter": [
@@ -1039,4 +1057,3 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
   ]
 }
 ```
-
