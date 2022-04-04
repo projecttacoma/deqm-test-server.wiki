@@ -389,18 +389,18 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
               "subject": {
                 "reference": "Patient/denom-EXM130"
               },
-              "date": "2022-04-04T16:13:21.866Z",
+              "date": "2022-04-04T18:14:57.132Z",
               "title": "Gaps in Care Report",
               "status": "preliminary",
               "section": [
                 {
                   "title": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130",
                   "focus": {
-                    "reference": "MeasureReport/e25a2e41-3999-4cba-8f5a-4140cb39f9cc"
+                    "reference": "MeasureReport/eddf30ae-a237-4e13-8991-4bcfc0297af9"
                   },
                   "entry": [
                     {
-                      "reference": "DetectedIssue/bf7aeb92-8049-491a-a314-23252cb8d80b"
+                      "reference": "DetectedIssue/a784d0d8-144d-4781-9d99-33b917409e3a"
                     }
                   ]
                 }
@@ -409,7 +409,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
           },
           {
             "resource": {
-              "id": "e25a2e41-3999-4cba-8f5a-4140cb39f9cc",
+              "id": "eddf30ae-a237-4e13-8991-4bcfc0297af9",
               "resourceType": "MeasureReport",
               "period": {
                 "start": "2019-01-01",
@@ -424,7 +424,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                   "code": {
                     "text": "sde-ethnicity"
                   },
-                  "id": "2f6fc58e-27ba-45ca-8c4b-eb28ade24b7c",
+                  "id": "d5740f53-dddc-4643-8764-d2a2f46c7e13",
                   "status": "final",
                   "extension": [
                     {
@@ -456,7 +456,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                   "code": {
                     "text": "sde-payer"
                   },
-                  "id": "e1546810-ca05-43d0-baf9-956125ea7d4e",
+                  "id": "cbbfb999-6b10-4aa7-b264-16d8190df477",
                   "status": "final",
                   "extension": [
                     {
@@ -482,7 +482,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                   "code": {
                     "text": "sde-race"
                   },
-                  "id": "e35cdf9f-794c-4218-8f08-66f1e5e16f28",
+                  "id": "291c373a-56c6-4689-bc8a-ec13545a6a73",
                   "status": "final",
                   "extension": [
                     {
@@ -514,7 +514,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                   "code": {
                     "text": "sde-sex"
                   },
-                  "id": "7160f3a7-58a3-40a9-9274-29e7f42042f1",
+                  "id": "bb831359-7d05-41f3-a723-1a17455c3569",
                   "status": "final",
                   "extension": [
                     {
@@ -544,7 +544,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
               ],
               "text": {
                 "status": "generated",
-                "div": "<! snipped for brevity -->"
+                "div": "<!-- snippet for brevity -->"
               },
               "group": [
                 {
@@ -606,16 +606,16 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
               ],
               "evaluatedResource": [
                 {
-                  "reference": "#2f6fc58e-27ba-45ca-8c4b-eb28ade24b7c"
+                  "reference": "#d5740f53-dddc-4643-8764-d2a2f46c7e13"
                 },
                 {
-                  "reference": "#e1546810-ca05-43d0-baf9-956125ea7d4e"
+                  "reference": "#cbbfb999-6b10-4aa7-b264-16d8190df477"
                 },
                 {
-                  "reference": "#e35cdf9f-794c-4218-8f08-66f1e5e16f28"
+                  "reference": "#291c373a-56c6-4689-bc8a-ec13545a6a73"
                 },
                 {
-                  "reference": "#7160f3a7-58a3-40a9-9274-29e7f42042f1"
+                  "reference": "#bb831359-7d05-41f3-a723-1a17455c3569"
                 },
                 {
                   "reference": "Patient/denom-EXM130"
@@ -682,9 +682,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                 }
               ],
               "meta": {
-                "profile": [
-                  "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
-                ]
+                "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"]
               },
               "name": [
                 {
@@ -698,7 +696,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
           {
             "resource": {
               "resourceType": "DetectedIssue",
-              "id": "bf7aeb92-8049-491a-a314-23252cb8d80b",
+              "id": "a784d0d8-144d-4781-9d99-33b917409e3a",
               "status": "final",
               "code": {
                 "coding": [
@@ -713,35 +711,35 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                 {
                   "detail": [
                     {
-                      "reference": "#80fcf4ff-4eb8-4f4c-9d9b-6540553f6bf4"
+                      "reference": "#07eb93fc-5254-49e2-a38a-fcbfd9d57060"
                     }
                   ]
                 },
                 {
                   "detail": [
                     {
-                      "reference": "#d5250ada-3902-416a-ad4a-848d11919348"
+                      "reference": "#8d347b16-e035-49b4-8c6e-a06f1fe689fb"
                     }
                   ]
                 },
                 {
                   "detail": [
                     {
-                      "reference": "#72bacb76-4242-466e-8db6-1730f4f2c8f1"
+                      "reference": "#50fdd9bf-1831-4013-9903-893a5b1fac56"
                     }
                   ]
                 },
                 {
                   "detail": [
                     {
-                      "reference": "#c985fe1d-8962-4874-bbda-598b2ffbe28e"
+                      "reference": "#5ce79052-da15-49b1-8b09-a5f4992fbc09"
                     }
                   ]
                 },
                 {
                   "detail": [
                     {
-                      "reference": "#388f1b9c-229c-41db-8dce-8b422676d09d"
+                      "reference": "#9e89d798-098c-45e4-a87e-e2eea68cc414"
                     }
                   ]
                 }
@@ -749,7 +747,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
               "contained": [
                 {
                   "resourceType": "GuidanceResponse",
-                  "id": "80fcf4ff-4eb8-4f4c-9d9b-6540553f6bf4",
+                  "id": "07eb93fc-5254-49e2-a38a-fcbfd9d57060",
                   "dataRequirement": [
                     {
                       "type": "Procedure",
@@ -812,7 +810,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                 },
                 {
                   "resourceType": "GuidanceResponse",
-                  "id": "d5250ada-3902-416a-ad4a-848d11919348",
+                  "id": "8d347b16-e035-49b4-8c6e-a06f1fe689fb",
                   "dataRequirement": [
                     {
                       "type": "Observation",
@@ -845,14 +843,18 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                       ],
                       "extension": [
                         {
-                          "url": "http://example.com/dr-value",
+                          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-valueFilter",
                           "extension": [
                             {
-                              "url": "dr-value-attribute",
+                              "url": "path",
                               "valueString": "value"
                             },
                             {
-                              "url": "dr-value-filter",
+                              "url": "comparator",
+                              "valueCode": "eq"
+                            },
+                            {
+                              "url": "value",
                               "valueString": "not null"
                             }
                           ]
@@ -885,7 +887,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                 },
                 {
                   "resourceType": "GuidanceResponse",
-                  "id": "72bacb76-4242-466e-8db6-1730f4f2c8f1",
+                  "id": "50fdd9bf-1831-4013-9903-893a5b1fac56",
                   "dataRequirement": [
                     {
                       "type": "Procedure",
@@ -931,7 +933,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                 },
                 {
                   "resourceType": "GuidanceResponse",
-                  "id": "c985fe1d-8962-4874-bbda-598b2ffbe28e",
+                  "id": "5ce79052-da15-49b1-8b09-a5f4992fbc09",
                   "dataRequirement": [
                     {
                       "type": "Observation",
@@ -964,14 +966,18 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                       ],
                       "extension": [
                         {
-                          "url": "http://example.com/dr-value",
+                          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-valueFilter",
                           "extension": [
                             {
-                              "url": "dr-value-attribute",
+                              "url": "path",
                               "valueString": "value"
                             },
                             {
-                              "url": "dr-value-filter",
+                              "url": "comparator",
+                              "valueCode": "eq"
+                            },
+                            {
+                              "url": "value",
                               "valueString": "not null"
                             }
                           ]
@@ -1004,7 +1010,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                 },
                 {
                   "resourceType": "GuidanceResponse",
-                  "id": "388f1b9c-229c-41db-8dce-8b422676d09d",
+                  "id": "9e89d798-098c-45e4-a87e-e2eea68cc414",
                   "dataRequirement": [
                     {
                       "type": "Procedure",
