@@ -165,7 +165,7 @@ We can see in `Composition.section[0].entry[0]`, there is a reference to a Detec
   "contained": [
     {
       "resourceType": "GuidanceResponse",
-      "id": "#<contained-guidanceresponse-id>",
+      "id": "<contained-guidanceresponse-id>",
       "status": "data-required",
       "moduleUri": "<canonical url of measure resource>"
       ...
