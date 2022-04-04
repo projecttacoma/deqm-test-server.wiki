@@ -49,7 +49,7 @@ define "Numerator":
 Any of the following scenarios constitutes a gap in care for this specific example:
 
 - The patient has not had a colonoscopy at all
-- The patient did have a colonoscopy, but it was longer that 10 years ago relative to the measurement period
+- The patient did have a colonoscopy, but it was longer than 10 years ago relative to the measurement period
 - The patient did have a colonoscopy, but it was incorrectly modeled in FHIR (i.e. `status` was not `'completed'`)
 
 `$care-gaps` will use a FHIR [GuidanceResponse resource](http://hl7.org/fhir/R4/guidanceresponse.html) to convey detailed information about which data elements the measure logic queried for, along with _why_ the given patient
