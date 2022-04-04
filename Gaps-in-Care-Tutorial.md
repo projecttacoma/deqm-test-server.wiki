@@ -4,7 +4,7 @@ This tutorial will give an in-depth guide for calculating the "gaps in care" for
 
 ## Contents
 
-- [Prerequisites](#prerequisites)
+- [Prerequisites](#prerequisites)∂
 - [Overview](#overview)
 - [Request Format](#request-format)
 - [Interpreting the Response](#interpreting-the-response)
@@ -136,7 +136,7 @@ The locations of the DetectedIssue resources within the gaps bundle can be found
 }
 ```
 
-We can see in `Composition.section[0].entry[0]`, there is a reference to a DetectedIssue resource with id `<detectedissue-unique-id>`. This resource will exist within the `entry` array of the gaps bundle returned by the operation (many details snippet for brevity indicated by `...`):
+We can see in `Composition.section[0].entry[0]`, there is a reference to a DetectedIssue resource with id `<detectedissue-unique-id>`. This resource will exist within the `entry` array of the gaps bundle returned by the operation (many details snipped for brevity indicated by `...`):
 
 ```JSON
 {
@@ -544,7 +544,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
               ],
               "text": {
                 "status": "generated",
-                "div": "<!-- snippet for brevity -->"
+                "div": "<!-- snipped for brevity -->"
               },
               "group": [
                 {
