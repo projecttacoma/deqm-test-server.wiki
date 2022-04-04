@@ -95,7 +95,7 @@ along with references to [DEQM DetectedIssue resource(s)](https://build.fhir.org
 
 #### Navigating to DetectedIssue/GuidanceResponse
 
-The locations of the DetectedIssue resources within the gaps bundle can be found in the `evidence` list of the Composition resource within the gaps bundle:
+The locations of the DetectedIssue resources within the gaps bundle can be found in the `section[0].entry` list of the Composition resource within the gaps bundle:
 
 ```JSON
 {
