@@ -8,3 +8,4 @@
 - [[End-to-End Submission Flow]]
   - [[Authentication/Authorization (WIP)]]
 - [[Gaps in Care Tutorial]]
+  - [[Connectathon Scenario]]
