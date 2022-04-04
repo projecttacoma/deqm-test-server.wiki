@@ -354,7 +354,7 @@ In this example, the patient did have a colonoscopy, but it was performed outsid
 ### Request
 
 ```
-GET http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-01-01&periodEnd=2019-12-31&measureId=measure-EXM130-7.3.000&subject=Patient/denom-EXM130
+http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-01-01&periodEnd=2019-12-31&measureId=measure-EXM130-7.3.000&subject=Patient/denom-EXM130
 ```
 
 ### Response
