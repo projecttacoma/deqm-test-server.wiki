@@ -51,6 +51,18 @@ There should be at least one [FHIR Observation resource](https://www.hl7.org/fhi
 is a simple collection of data that satisfies all of the above requirements for a measurement period of `2019-01-01 - 2019-12-31`. Note that it has two Observation resources, one where the value is `> 9.0%` and one where it is not.
 The former will cause the patient to calculate into the "Numerator", the latter will not.
 
+## ValueSet Content
+
+The following links provide the expanded ValuSets referenced above:
+
+* ["Annual Wellness Visit" (2.16.840.1.113883.3.526.3.1240)](https://github.com/cqframework/ecqm-content-r4-2021/blob/master/input/vocabulary/valueset/external/valueset-2.16.840.1.113883.3.526.3.1240.json)
+* ["Home Healthcare Services" (2.16.840.1.113883.3.464.1003.101.12.1016)](https://github.com/cqframework/ecqm-content-r4-2021/blob/master/input/vocabulary/valueset/external/valueset-2.16.840.1.113883.3.464.1003.101.12.1016.json)
+* ["Office Visit" (2.16.840.1.113883.3.464.1003.101.12.1001)](https://github.com/cqframework/ecqm-content-r4-2021/blob/master/input/vocabulary/valueset/external/valueset-2.16.840.1.113883.3.464.1003.101.12.1001.json)
+* ["Preventive Care Services - Established Office Visit, 18 and Up" (2.16.840.1.113883.3.464.1003.101.12.1025)](https://github.com/cqframework/ecqm-content-r4-2021/blob/master/input/vocabulary/valueset/external/valueset-2.16.840.1.113883.3.464.1003.101.12.1025.json)
+* ["Preventive Care Services-Initial Office Visit, 18 and Up" (2.16.840.1.113883.3.464.1003.101.12.1023)](https://github.com/cqframework/ecqm-content-r4-2021/blob/master/input/vocabulary/valueset/external/valueset-2.16.840.1.113883.3.464.1003.101.12.1023.json)
+* ["Diabetes" (2.16.840.1.113883.3.464.1003.103.12.1001)](https://github.com/cqframework/ecqm-content-r4-2021/blob/master/input/vocabulary/valueset/external/valueset-2.16.840.1.113883.3.464.1003.103.12.1001.json)
+* ["HbA1c Laboratory Test" (2.16.840.1.113883.3.464.1003.198.12.1013)](https://github.com/cqframework/ecqm-content-r4-2021/blob/master/input/vocabulary/valueset/external/valueset-2.16.840.1.113883.3.464.1003.198.12.1013.json)
+
 # Submitting the Data to deqm-test-server
 
 `deqm-test-server` supports the [$submit-data operation](https://www.hl7.org/fhir/measure-operation-submit-data.html) for submitting the "data-of-interest" for a given eCQM to the server,
