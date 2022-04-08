@@ -9,3 +9,5 @@
   - [[Authentication/Authorization (WIP)]]
 - [[Gaps in Care Tutorial]]
   - [[Connectathon Scenario]]
+    - [[Data Requirements and Submission]]
+    - [[Gaps in Care Expected Outputs]]
