@@ -147,15 +147,13 @@ If the patient has an HbA1c test whose value is `> 9%` (this is the most common 
                             },
                             {
                               "url": "comparator",
-                              "valueCode": "eq"
+                              "valueCode": "gt"
                             },
                             {
                               "url": "value",
-                              "valueRange": {
-                                "high": {
-                                  "value": 9,
-                                  "unit": "%"
-                                }
+                              "valueQuantity": {
+                                "value": 9,
+                                "unit": "%"
                               }
                             }
                           ]
@@ -330,15 +328,13 @@ If the patient has an HbA1c test without a recorded value, we expect the respons
                             },
                             {
                               "url": "comparator",
-                              "valueCode": "eq"
+                              "valueCode": "gt"
                             },
                             {
                               "url": "value",
-                              "valueRange": {
-                                "high": {
-                                  "value": 9,
-                                  "unit": "%"
-                                }
+                              "valueQuantity": {
+                                "value": 9,
+                                "unit": "%"
                               }
                             }
                           ]
@@ -513,15 +509,13 @@ If the patient has no record of HbA1c the response should look as follows:
                             },
                             {
                               "url": "comparator",
-                              "valueCode": "eq"
+                              "valueCode": "gt"
                             },
                             {
                               "url": "value",
-                              "valueRange": {
-                                "high": {
-                                  "value": 9,
-                                  "unit": "%"
-                                }
+                              "valueQuantity": {
+                                "value": 9,
+                                "unit": "%"
                               }
                             }
                           ]
