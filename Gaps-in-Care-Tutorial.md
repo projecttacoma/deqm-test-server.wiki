@@ -253,8 +253,6 @@ Importantly, `dataRequirement` is only conveying what the measure was looking fo
 
 ##### Reason Codes
 
-**NOTE**: Formal definition of a CodeSystem for `reasonCode` is under active development.
-
 The information for why a gap occurred lives within the `reasonCode` property of the GuidanceResponse. For the current list of `reasonCode` codes and displays used,
 see [these definitions](https://github.com/projecttacoma/fqm-execution/blob/266613c85650cef093ea1ad6dbb692e1955d0c1b/src/types/Enums.ts#L100) in the gaps in care calculation engine.
 
@@ -267,7 +265,7 @@ when there is no existing data on the patient record to interpret, or the gaps i
 {
   "coding": [
     {
-      "system": "CareGapReasonCodeSystem",
+      "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
       "code": "NotFound",
       "display": "Data Element Not Found"
     }
@@ -279,7 +277,7 @@ when there is no existing data on the patient record to interpret, or the gaps i
 {
   "coding": [
     {
-      "system": "CareGapReasonCodeSystem",
+      "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
       "code": "Present",
       "display": "Data Element is Present"
     }
@@ -301,12 +299,12 @@ An example of this concept is if a data element was out of the desired date rang
 {
   "coding": [
     {
-      "system": "CareGapReasonCodeSystem",
+      "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
       "code": "DateOutOfRange",
       "display": "Date is out of specified range",
       "extension": [
         {
-          "url": "ReasonDetail",
+          "url": "http://hl7.org/fhir/us/davinci-deqm/StructureDefinition/reasonDetail",
           "extension": [
             {
               "url": "reference",
@@ -781,12 +779,12 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                     {
                       "coding": [
                         {
-                          "system": "CareGapReasonCodeSystem",
+                          "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
                           "code": "DateOutOfRange",
                           "display": "Date is out of specified range",
                           "extension": [
                             {
-                              "url": "ReasonDetail",
+                              "url": "http://hl7.org/fhir/us/davinci-deqm/StructureDefinition/reasonDetail",
                               "extension": [
                                 {
                                   "url": "reference",
@@ -875,7 +873,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                     {
                       "coding": [
                         {
-                          "system": "CareGapReasonCodeSystem",
+                          "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
                           "code": "NotFound",
                           "display": "Data Element Not Found"
                         }
@@ -921,7 +919,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                     {
                       "coding": [
                         {
-                          "system": "CareGapReasonCodeSystem",
+                          "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
                           "code": "NotFound",
                           "display": "Data Element Not Found"
                         }
@@ -998,7 +996,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                     {
                       "coding": [
                         {
-                          "system": "CareGapReasonCodeSystem",
+                          "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
                           "code": "NotFound",
                           "display": "Data Element Not Found"
                         }
@@ -1044,7 +1042,7 @@ http://localhost:3000/4_0_1/Measure/$care-gaps?status=open-gap&periodStart=2019-
                     {
                       "coding": [
                         {
-                          "system": "CareGapReasonCodeSystem",
+                          "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/care-gap-reason",
                           "code": "NotFound",
                           "display": "Data Element Not Found"
                         }
