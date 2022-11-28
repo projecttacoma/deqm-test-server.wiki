@@ -107,14 +107,14 @@ eCQM-specific bulk import is similar to the standard "Ping and Pull" approach de
 
 * Resource types and any additional parameters are computed from the Data Requirements of the specified Measure, not by the requester
 * Kickoff request uses an asynchronous version of the [$submit-data operation](https://www.hl7.org/fhir/measure-operation-submit-data.html)
-  * Must sent request to endpoint for a specific eCQM
+  * Must send request to `$bulk-submit-data` endpoint for a specific eCQM
   * Must include a `measureReport` parameter that is a `data-collection` MeasureReport referencing the desired Measure by canonical URL
 
 ## Kickoff
 
 **Request**
 
-`POST http://localhost:3000/4_0_1/Measure/<measure-id>/$submit-data`
+`POST http://localhost:3000/4_0_1/Measure/<measure-id>/$bulk-submit-data`
 
 Headers:
 
