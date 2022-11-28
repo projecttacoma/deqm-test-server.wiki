@@ -8,23 +8,22 @@
 eCQM-specific bulk import is a method of conducting a bulk import operation based on the data requirements of a FHIR Measure. With a standard bulk import request, data is filtered before import using the FHIR Parameters object passed in by the user. If the intention of importing data is to run a specific measure, creating a Parameters object that imports only the resources of interest for that measure can be cumbersome. By providing a `data-collection` FHIR MeasureReport resource which references a measure by canonical URL, eCQM-specific bulk import will calculate the data requirements for that measure and kick off a modified bulk import request that imports only the data that fulfills these data requirements
 
 ## Kickoff
-eCQM-specific bulk import requests can be kicked off using the `$submit-data` endpoint. However, an eCQM-specific bulk import request differs from a standard `$submit-data` request in a few key places.
+eCQM-specific bulk import requests can be kicked off using the `$bulk-submit-data` endpoint. An eCQM-specific bulk import request differs from a standard `$submit-data` request in a few key places.
 
 ### Request
 
 ### Example eCQM-specific bulk import request 
-`POST http://localhost:3000/4_0_1/Measure/<measure-id>/$submit-data`
+`POST http://localhost:3000/4_0_1/Measure/<measure-id>/$bulk-submit-data`
 ### Example standard `$submit-data` request 
 `POST http://localhost:3000/4_0_1/Measure/$submit-data`
 
 eCQM-specific bulk import requests SHALL:
 - Be of type `POST`
-- Be sent to the `$submit-data` endpoint
+- Be sent to the `$bulk-submit-data` endpoint
 - Specify a MeasureId in the URL which matches the id of the measure referenced by canonical url in the request body
 
 ### Request Headers
-`$submit-data` requests use an optional `prefer` header which determines whether the operation will be synchronous or asynchronous. For eCQM-specific bulk import requests, the `prefer` header SHALL be set to `respond-async`.
-
+`$bulk-submit-data` requests use a `prefer` header which SHALL be set to `respond-async`.
 ### Example eCQM-specific bulk import request header:
 
 ```
@@ -48,7 +47,7 @@ As with standard `$submit-data` requests, the body of eCQM-specific bulk import 
 }
 ```
 
-where the valueUrl field corresponds to the absolute URL of the bulk export endpoint of the desired bulk export server. Do not include any additional resources in the Parameters object in the request body. Doing so will cause the server to throw an error.
+where the `valueUrl` field corresponds to the absolute URL of the bulk export endpoint of the desired bulk export server. Do not include any additional resources in the Parameters object in the request body. Doing so will cause the server to throw an error.
 
 ### Example eCQM-specific bulk import request body
 
