@@ -7,6 +7,8 @@
 ## Summary
 eCQM-specific bulk import is a method of conducting a bulk import operation based on the data requirements of a FHIR Measure. With a standard bulk import request, data is filtered before import using the FHIR Parameters object passed in by the user. If the intention of importing data is to run a specific measure, creating a Parameters object that imports only the resources of interest for that measure can be cumbersome. By providing a `data-collection` FHIR MeasureReport resource which references a measure by canonical URL, eCQM-specific bulk import will calculate the data requirements for that measure and kick off a modified bulk import request that imports only the data that fulfills these data requirements
 
+See the [DEQM CI build](https://build.fhir.org/ig/HL7/davinci-deqm/OperationDefinition-bulk-submit-data.html) for more information on the `$bulk-submit-data` operation.
+
 ## Kickoff
 eCQM-specific bulk import requests can be kicked off using the `$bulk-submit-data` endpoint. An eCQM-specific bulk import request differs from a standard `$submit-data` request in a few key places.
 
