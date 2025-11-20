@@ -8,8 +8,16 @@ Note: The Bulk Submit workflow is a work in progress and may change as the speci
 
 The following Wiki page details how the `deqm-test-server` can be used as a Data Recipient in a Bulk Submit workflow with [`bulk-export-server`](https://github.com/projecttacoma/bulk-export-server) as the Data Provider. This page also details how [`synthea`](https://github.com/synthetichealth/synthea) can be used in this workflow to generate larger amounts of patient data for testing purposes. The Bulk Submit workflow is detailed by the [Draft Bulk Submit IG](https://hackmd.io/@argonaut/rJoqHZrPle#FHIR-Bulk-Submit-Operation---Draft).
 
-### Synthea Patients for Bulk Submit Workflow
+### Synthea Patient Upload for Bulk Submit Workflow
 
+For true bulk testing of the Bulk Submit workflow, large amounts of FHIR Patient data can be generated using [synthea](https://github.com/synthetichealth/synthea). Follow the instructions in the [README.md](https://github.com/synthetichealth/synthea?tab=readme-ov-file#developer-quick-start) for running synthea.
+
+Once you have synthea patients generated, either in the `synthea/output/fhir` directory or in another directory, you can easily upload them to the `bulk-export-server` by doing the following:
+
+1. Start the `bulk-export-server` with `npm run start`
+2. Run `npm run post-synthea-patients <path to synthea patients directory>`
+
+Those patients and their data will now be available for `$export` on the `bulk-export-server` and therefore available for `$bulk-submit` in the `deqm-test-server`.
 
 ### Bulk Export
 
