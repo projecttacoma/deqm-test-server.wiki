@@ -4,7 +4,6 @@
 - [[Measure Bundle Upload]]
 - [[Performing FHIR Clinical Quality Operations]]
 - [[Bulk Submit Workflow]]
-- [[eCQM-Specific Bulk Import]]
 - [[End-to-End Submission Flow]]
   - [[Authentication/Authorization (WIP)]]
 - [[Gaps in Care Tutorial]]
