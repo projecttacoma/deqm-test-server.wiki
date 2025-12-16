@@ -107,6 +107,17 @@ Make sure the request body is a valid FHIR Parameters resource with required par
     {
       "name": "FHIRBaseUrl",
       "valueString": "http://localhost:3001"
+    },
+    {
+      "name": "submissionStatus",
+      "valueCoding": {
+        "system": "http://hl7.org/fhir/uv/bulkdata/ValueSet/submission-status",
+        "code": "in-progress"
+      }
+    },
+    {
+      "name": "replacesManifestUrl",
+      "valueString": "http://localhost:3001/bulkstatus/849d1e04-ce2c-49c6-a176-73ec7f6c5805"
     }
   ]
 }
