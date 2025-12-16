@@ -21,17 +21,17 @@ Those patients and their data will now be available for `$export` on the `bulk-e
 
 ### Bulk Export
 
-The [Draft Bulk Submit IG's section on Bulk Submit's Relationship to Bulk Export](https://hackmd.io/@argonaut/rJoqHZrPle#Relationship-to-Bulk-Export) lists 3 ways the Bulk Submit operation can be used. The workflow between `deqm-test-server` and `bulk-export-server` currently has two implemented:
+The [Draft Bulk Submit IG's section on Bulk Submit's Relationship to Bulk Export](https://hackmd.io/@argonaut/rJoqHZrPle#Relationship-to-Bulk-Export) lists different ways the Bulk Submit operation can be used. The workflow between `deqm-test-server` and `bulk-export-server` currently has two approaches implemented:
 
 1. Standalone context with pre-generated FHIR data set.
-2. Triggered directly by the Bulk Export Server WITHOUT the export being initiated by the data recipient.
+2. Triggered directly by the Bulk Export Server WITHOUT the export being initiated by the data recipient. (This corresponds to the expected future-facing Bulk Export kickoff request.)
 
 #### Pre-generated FHIR Data Set
 
 The `$bulk-submit` operation has a FHIR Parameter resource request body that SHALL include a `manifestUrl` attribute (MAY be omitted when the operation is being called to set the `submissionStatus` to `complete` or `aborted`). The `manifestUrl` is a url pointing to a Bulk Export Manifest with a pre-coordinated FHIR data set. The `bulk-export-server` `$export` operation creates this `manifestUrl` in the `$export` workflow:
 
-1. Make sure the `bulk-export-server` `.env` file has `BULK_BASE_URL = http://loclahost:3001` and `PORT = 3001`. Start the server by running `npm run start`.
-2. Kickoff a `$export` request by sending a POST request to the following:
+1. Make sure the `bulk-export-server` `.env` file has `BULK_BASE_URL = http://localhost:3001` and `PORT = 3001`. Start the server by running `npm run start`.
+2. Kickoff a `$export` request by sending a POST (or GET) request to the following (varying export parameters may be used as desired):
 
 `POST http://localhost:3001/$export`
 
@@ -42,6 +42,7 @@ The `$bulk-submit` operation has a FHIR Parameter resource request body that SHA
 `GET https://localhost:3001/bulkstatus/<id>`
 
 #### Bulk Export Server Bulk Submit Kickoff
+The Bulk Export Server Bulk Submit Kickoff can be initialized using either a normal $export request which includes a `bulkSubmitEndpoint` parameter or by sending a request to `[fhir base]/bulkstatus/[client id]/kickoff-import`. See the [Bulk Submit Kickoff By Bulk Export Server](https://github.com/projecttacoma/deqm-test-server/wiki/Bulk-Submit-Workflow#bulk-submit-kickoff-by-bulk-export-server) section for more information.
 
 ### Bulk Submit
 
@@ -51,7 +52,7 @@ The `deqm-test-server` supports the [`$bulk-submit` Operation](https://hackmd.io
 
 ##### Request
 
-`GET http://localhost:3000/4_0_1/$bulk-submit`
+`POST http://localhost:3000/4_0_1/$bulk-submit`
 
 ##### Parameters
 
@@ -64,10 +65,7 @@ Supported Optional Parameters:
 
 - `fhirBaseUrl` (SHALL be populated when `manifestUrl` is populated)
 - `manifestUrl` (MAY be omitted when the operation is called to set the submissionStatus to `complete` or `aborted`)
-
-Optional Parameters Coming Soon:
-
-- `submissionStatus`
+- `submissionStatus` (default status when not provided is `in-progress`)
 - `replacesManifestUrl`
 
 Optional Parameters NOT Yet Supported:
@@ -120,7 +118,7 @@ The `deqm-test-server` supports the [`$bulk-submit-status` Operation](https://ha
 
 ##### Request
 
-`GET http://localhost:3000/4_0_1/$bulk-submit-status`
+`POST http://localhost:3000/4_0_1/$bulk-submit-status`
 
 ##### Parameters
 
@@ -135,7 +133,7 @@ Optional Parameters NOT Yet Supported:
 
 ##### Workflow
 
-1. Once a `$bulk-submit` request is sent, updates on the status of the submission can be received from the `$bulk-submit-status` endpoint.
+1. Once a `$bulk-submit` request is sent, updates on the status of the submission can be retrieved by requesting a status endpoint with a `$bulk-submit-status` operation.
 
 2. Send a `$bulk-submit-status` request by sending a POST request to the following:
 
@@ -178,7 +176,7 @@ The `deqm-test-server` returns a HTTP status of `200 OK` when the submission is 
 - `output`
 - `error`
 
-The server currently includes both `output` and `error` array parameters in the export manifest, with the intention that, as described by the IG, "the Data Recipient MAY return a manifest return a manifest with empty output and error sections if there isn't relevant information to communicate and the submission is complete".
+The server currently includes both `output` and `error` array parameters in the export manifest, with the intention that, as described by the IG, "the Data Recipient MAY return a manifest with empty output and error sections if there isn't relevant information to communicate and the submission is complete".
 
 ###### output.ndjson
 
