@@ -293,8 +293,7 @@ The other Bulk Submit Workflow that the server has implemented in the [bulk-expo
 
 ##### `$export` with Bulk Submit Request Body
 
-The `bulk-export-server` supports the triggering of a Bulk Submit Operation as described by the Draft Bulk Submit IG's [Relationship to Bulk Export section](https://hackmd.io/@argonaut/rJoqHZrPle#Relationship-to-Bulk-Export).
-
+The `bulk-export-server` supports the triggering of a Bulk Submit Operation.
 ###### Request
 
 `GET http://localhost:3001/$export`
@@ -304,7 +303,6 @@ The `bulk-export-server` supports the triggering of a Bulk Submit Operation as d
 The request body must be a valid FHIR Parameters resource with the following attributes:
 
 - `bulkSubmitEndpoint`
-- `bulkSubmitStatusEndpoint`
 
 Once the `$export` is complete, the resulting export manifest url will be used as the `manifestUrl` in a `$bulk-submit` request to the `bulkSubmitEndpoint` supplied in the original `$export` request.
 
@@ -316,11 +314,7 @@ Example:
   "parameter": [
     {
       "name": "bulkSubmitEndpoint",
-      "valueString": "http://localhost:3000/4_0_1/$bulk-submit"
-    },
-    {
-      "name": "bulkSubmitStatusEndpoint",
-      "valueString": "http://localhost:3000/4_0_1/$bulk-submit-status"
+      "valueUrl": "http://localhost:3000/4_0_1"
     }
   ]
 }
@@ -328,7 +322,7 @@ Example:
 
 ##### `kickoff-import` Endpoint
 
-The `bulk-export-server` also supports an experimental `kickoff-import` endpoint that is NOT described in the Draft Bulk Submit IG.
+The `bulk-export-server` also supports an experimental `kickoff-import` endpoint that is NOT described in the Bulk Data Access IG.
 
 The `kickoff-import` workflow starts with a normal `$export` request:
 
@@ -336,8 +330,20 @@ The `kickoff-import` workflow starts with a normal `$export` request:
 
 `GET http://localhost:3001/$export`
 
-The `bulkstatus` endpoint that is found in the `Content-Location` response header is then used to kickoff the bulk-submit by adding `/kickoff-import` to the end of the URL in a GET request:
+The `bulkstatus` endpoint that is found in the `Content-Location` response header is then used to kickoff the bulk-submit by adding `/kickoff-import` to the end of the URL in a POST request with the target of the bulk-submit specified in the request parameters:
 
 ###### Request
 
-`GET http://localhost:3001/bulkstatus/7f0ca2ad-2747-4430-b2ed-5b751a0bfc05/kickoff-import`
+`POST http://localhost:3001/bulkstatus/7f0ca2ad-2747-4430-b2ed-5b751a0bfc05/kickoff-import`
+
+```json
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "bulkSubmitEndpoint",
+      "valueUrl": "http://localhost:3000/4_0_1"
+    }
+  ]
+}
+```
