@@ -6,7 +6,7 @@ Note: The Bulk Submit workflow is a work in progress and may change as the speci
 ***
 
 
-The following Wiki page details how the `deqm-test-server` can be used as a Data Recipient in a Bulk Submit workflow with [`bulk-export-server`](https://github.com/projecttacoma/bulk-export-server) as the Data Provider. This page also details how [`synthea`](https://github.com/synthetichealth/synthea) can be used in this workflow to generate larger amounts of patient data for testing purposes. The Bulk Submit workflow is detailed by the [Draft Bulk Submit IG](https://hackmd.io/@argonaut/rJoqHZrPle#FHIR-Bulk-Submit-Operation---Draft).
+The following Wiki page details how the `deqm-test-server` can be used as a Data Recipient/Consumer in a Bulk Submit workflow with [`bulk-export-server`](https://github.com/projecttacoma/bulk-export-server) as the Data Provider. This page also details how [`synthea`](https://github.com/synthetichealth/synthea) can be used in this workflow to generate larger amounts of patient data for testing purposes. The Bulk Submit workflow is detailed by the [Bulk Data Access IG v4.0.0](https://build.fhir.org/ig/HL7/bulk-data/en/submit.html).
 
 ### Synthea Patient Upload for Bulk Submit Workflow
 
@@ -48,7 +48,7 @@ The Bulk Export Server Bulk Submit Kickoff can be initialized using either a nor
 
 #### Bulk Submit Operation
 
-The `deqm-test-server` supports the [`$bulk-submit` Operation](https://hackmd.io/@argonaut/rJoqHZrPle#Bulk-Submit-Operation) endpoint and acts as the Data Recipient in the Bulk Submit workflow.
+The `deqm-test-server` supports the [`$bulk-submit` Operation](https://build.fhir.org/ig/HL7/bulk-data/en/submit.html#request-data-consumer-endpoint) endpoint and acts as the Data Recipient in the Bulk Submit workflow.
 
 ##### Request
 
@@ -106,7 +106,7 @@ Make sure the request body is a valid FHIR Parameters resource with required par
     },
     {
       "name": "FHIRBaseUrl",
-      "valueString": "http://localhost:3001"
+      "valueUrl": "http://localhost:3001"
     },
     {
       "name": "submissionStatus",
@@ -117,7 +117,7 @@ Make sure the request body is a valid FHIR Parameters resource with required par
     },
     {
       "name": "replacesManifestUrl",
-      "valueString": "http://localhost:3001/bulkstatus/849d1e04-ce2c-49c6-a176-73ec7f6c5805"
+      "valueUrl": "http://localhost:3001/bulkstatus/849d1e04-ce2c-49c6-a176-73ec7f6c5805"
     }
   ]
 }
@@ -125,7 +125,7 @@ Make sure the request body is a valid FHIR Parameters resource with required par
 
 #### Bulk Submit Status Operation
 
-The `deqm-test-server` supports the [`$bulk-submit-status` Operation](https://hackmd.io/@argonaut/rJoqHZrPle#Bulk-Submit-Status-Operation) endpoint.
+The `deqm-test-server` supports the [`$bulk-submit-status` Operation](https://build.fhir.org/ig/HL7/bulk-data/en/submit.html#kick-off-request) endpoint.
 
 ##### Request
 
@@ -174,7 +174,7 @@ Make sure the request body is a valid FHIR Parameters resource with required par
 
 #### Bulk Data Status Polling Request
 
-The `deqm-test-server` supports the Bulk Data Status Polling Request that follows the FHIR Asynchronous Request Pattern. The [Draft Bulk Submit IG's Bulk Data Status Polling Request Section](https://hackmd.io/@argonaut/rJoqHZrPle#Bulk-Data-Status-Polling-Request) describes what the Data Recipient returns when the submission is incomplete or still in progress and when the submission is complete, with or without errors.
+The `deqm-test-server` supports the Bulk Data Status Polling Request that follows the FHIR Asynchronous Request Pattern. The [Bulk Access IG's Bulk Data Status Polling Request Section](https://build.fhir.org/ig/HL7/bulk-data/en/submit.html#bulk-data-status-request) describes what the Data Recipient returns when the submission is incomplete or still in progress and when the submission is complete, with or without errors.
 
 The `deqm-test-server` returns a HTTP status of `202 Accepted` when the submission is incomplete or still being processed, but does NOT currently return a partial export manifest in the response body (IG MAY requirement).
 
